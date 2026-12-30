@@ -138,10 +138,7 @@ D의 \code{model\_added\_lemma}에서 입력은 원래 명제뿐이었다. 모�
 \forall T:V\to_{\mathbb R}W,\quad
 (\forall v,\ Tv=0\Rightarrow v=0)\Rightarrow \mathrm{Injective}(T).
 \]
-실제 Lean 명제에는 공간과 가법군·모듈 타입클래스를 모두 양화했다. 모델이 작성해 검사한 본문은 다음과 같다.
-\VerbatimInput[fontsize=\small,breaklines=true,frame=single,samepage=true]{snippets/added_lemma.lean}
-부모의 실제 재사용 코드는 다음과 같다. 검증된 선언 \code{Solved\_N1}을 서로 다른 두 사상에 적용한다.
-\VerbatimInput[fontsize=\small,breaklines=true,frame=single,samepage=true]{snippets/parent_reuse.lean}
+실제 Lean 명제에는 공간과 가법군·모듈 타입클래스를 모두 양화했다. 본문~\ref{sec:walkthrough}절에 실제 보조 본문과 부모 재사용 코드를 해설했다. 여기서는 같은 코드의 재수록 대신 원 기록의 사건 인덱스를 제시한다. 검증된 선언 \code{Solved\_N1}은 서로 다른 두 사상에 적용된다.
 
 \begin{table}[htbp]\centering\small
 \caption{새 lemma 생성 실행의 로그 인덱스와 결과 활용}
@@ -202,7 +199,7 @@ D의 \code{model\_added\_lemma}에서 입력은 원래 명제뿐이었다. 모�
 \clearpage
 \section{코드 공개와 최소 재현}\label{app:reproduction}
 \subsection{저장소와 파일 구성}
-공개용 저장소는 \url{https://github.com/lss2star/nlpAgent}이다. 작성 시점에는 연결 앱의 쓰기 권한 설정이 남아 있어 업로드를 완료하지 못했다. 동일한 주석 코드와 실행 기록을 제출 첨부 ZIP으로 함께 제공하며, 저장소 접근 설정 후 같은 자료를 올릴 수 있다. 실행 코드에는 함수별 역할·입력·신뢰 범위를 설명하는 주석을 보완했다. 기록 당시 코드와 후속 주석판의 구분을 위해 각 실행의 snapshot을 보존했다. 주석판은 기본 Mathlib 경로를 저장소 내부 vendor 위치로 바꾸고, 환경 변수로 기존 설치를 지정할 수 있게 했다. 같은 소스의 최종 결과 재검사는 신규 모델 실험이 아니다.
+코드와 원 실험 기록은 \url{https://github.com/lss2star/nlpAgent}에 공개했다. 동일한 자료를 제출 첨부 ZIP으로도 제공한다. 실행 코드에는 함수별 역할·입력·신뢰 범위를 설명하는 주석을 보완했다. 기록 당시 코드와 후속 주석판의 구분을 위해 각 실행의 snapshot을 보존했다. 주석판은 기본 Mathlib 경로를 저장소 내부 vendor 위치로 바꾸고, 환경 변수로 기존 설치를 지정할 수 있게 했다. 같은 소스의 최종 결과 재검사는 신규 모델 실험이 아니다.
 
 \begin{table}[htbp]\centering\small
 \begin{tabularx}{\linewidth}{@{}p{.40\linewidth}X@{}}\toprule
