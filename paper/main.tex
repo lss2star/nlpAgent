@@ -11,6 +11,7 @@
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{graphicx,booktabs,tabularx,longtable,array}
 \usepackage{fvextra}
+\fvset{samepage=true}
 \usepackage{algorithm,algpseudocode}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
@@ -87,11 +88,16 @@ LLM은 증명 코드와 후속 행동을 제안한다. Python은 응답을 검�
 \node[prover] (verify) at (0,-3.7) {7. 보조 증명·반증 검사\\검사 대상과 범위 기록};
 \node[host] (reuse) at (5.2,-3.7) {8. 부모에서 재사용\\prefix와 검증 결과 조립};
 \node[prover] (final) at (10.4,-3.7) {9. 원래 명제 재검증\\$P$ 또는 정확한 $\neg P$};
-\node[host] (replan) at (0,-5.5) {반증·조사 의무\\부모 계획을 바꾸어 재시도};
+\node[host] (replan) at (0,-5.5) {보조 의무 반증·조사\\부모 계획을 바꾸어 재시도};
 \draw[flow] (input)--(initial);\draw[flow] (initial)--(decision);\draw[flow] (decision)--(dispatch);
 \draw[flow] (dispatch)--(register);
-\draw[flow] (register)--(child);\draw[flow] (child)--(verify);
+\draw[flow] (register)--(child);
+\draw[flow] (child.south west) to[bend right=12] (verify.north west);
+\draw[flow,draw=orange] (verify.north east) to[bend right=12]
+ node[right,font=\scriptsize,align=left,fill=white,inner sep=2pt]{후보 비통과\\실제 진단 전달} (child.south east);
 \draw[flow] (verify)--node[above,font=\scriptsize]{검증된 결과}(reuse);\draw[flow] (reuse)--(final);
+\draw[flow,dashed] (verify.south east)--(1.9,-4.65)--(10.4,-4.65)--(final.south);
+\node[font=\scriptsize,fill=white,inner sep=2pt] at (6.7,-4.65) {Root 증명·반증 통과: 부모 재사용 생략};
 \draw[flow] (verify)--(replan);
 \draw[flow,draw=orange] (replan.west)--(-2.25,-5.5)--(-2.25,1.15)--(10.4,1.15)--(decision.north);
 \node[font=\scriptsize,text=orange] at (4,1.38) {부모 목표로 복귀하여 다른 접근 선택};
@@ -99,7 +105,7 @@ LLM은 증명 코드와 후속 행동을 제안한다. Python은 응답을 검�
 \node[font=\scriptsize,fill=white,inner sep=2pt] at (7,-2.78) {prove/refute는 바로 후보 검사};
 \node[font=\scriptsize,align=center,text=ink] at (7.8,-5.4) {LLM: 제안\quad Python: 관리·실행\quad Lean: 형식 검사\\검색·선언 조회는 필요할 때 선택하는 도구};
 \end{tikzpicture}
-\caption{현재 에이전트의 역할과 전달 경로. 직접 증명은 보조 의무 없이 완료할 수 있다. 보조 후보가 실패하면 같은 의무에서 수정하고, 반증·조사로 남으면 부모 계획을 바꾼다. 운영 상한은 별도로 적용한다.}
+\caption{현재 에이전트의 역할과 전달 경로. 직접 증명은 보조 의무 없이 완료할 수 있다. 후보 비통과는 같은 의무의 수정으로 돌아가고, 보조 의무의 반증·조사는 부모 계획의 변경으로 이어진다. 보조 의무를 거치지 않는 Root의 직접 검사도 가능하다. 운영 상한과 검색 경로는 본문에서 설명한다.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -188,6 +194,7 @@ M 세 실행은 고정 의무 목록의 본문 복구와 차단을 관찰하고,
 본 프로젝트는 명제 입력부터 보조 의무의 생성·검증·재사용 및 잘못된 계획의 교체까지 연결하는 Lean 에이전트를 구현했다. 본문을 가린 lemma의 실제 비문법적 오류를 수정한 기록과, 명제만 입력해 의무를 만든 뒤 전체 증명에 연결한 기록을 확보했다. 실패 사례에서는 반복 분해의 원인을 찾아 지시와 제어 기준을 보완했다. 결과는 수학 전반을 해결하는 보편 증명기의 완성이 아니라, 무엇을 제안하고 무엇을 검사했으며 어디에서 멈췄는지를 설명할 수 있는 프로젝트 시스템의 구현 평가다.
 
 \FloatBarrier
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{yang2023} Kaiyu Yang, Aidan M. Swope, Alex Gu, Rahul Chalamala, Peiyang Song, Shixing Yu, Saad Godil, Ryan Prenger, and Anima Anandkumar. 2023. \emph{LeanDojo: Theorem Proving with Retrieval-Augmented Language Models}. NeurIPS Datasets and Benchmarks. \url{https://arxiv.org/abs/2306.15626}.
 \bibitem{song2024} Peiyang Song, Kaiyu Yang, and Anima Anandkumar. 2024. \emph{Lean Copilot: Large Language Models as Copilots for Theorem Proving in Lean}. arXiv:2404.12534. \url{https://arxiv.org/abs/2404.12534}.

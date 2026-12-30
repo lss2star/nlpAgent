@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-30",
+  "paper_pages": 25,
+  "main_and_references_pages": 16,
+  "appendix_pages": 9,
+  "github_link_pdf_pages": [
+    2,
+    24
+  ],
+  "unit_tests_passed": 15,
+  "saved_runs_audited": 6,
+  "frozen_record_files": 199,
+  "frozen_record_hash_mismatches": 0,
+  "new_API_calls": 0,
+  "scope": "document, evidence and packaging review; no new model experiment",
+  "checks": {
+    "next_request_verified_lemma_index": 19,
+    "replan_next_request_index": 22,
+    "separate_candidate_failure_and_auxiliary_refutation": true,
+    "input_statement_and_proof_distinguished": true,
+    "native_function_calling_claimed": false,
+    "fine_tuning_claimed": false,
+    "generalization_or_termination_guarantee_claimed": false
+  }
+}
