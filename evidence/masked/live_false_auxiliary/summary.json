@@ -1,0 +1,31 @@
+{
+  "status": "unresolved",
+  "nodes": {
+    "Bad": {
+      "id": "Bad",
+      "title": "영점 보존에서 단사성 주장",
+      "given": false,
+      "deps": [],
+      "statement": "∀ (T : ℝ →ₗ[ℝ] ℝ), T 0 = 0 → Function.Injective T",
+      "initial_attempt": "intro T h x y hxy\nexact hxy",
+      "status": "refuted"
+    },
+    "Downstream": {
+      "id": "Downstream",
+      "given": false,
+      "deps": [
+        "Bad"
+      ],
+      "statement": "True",
+      "status": "blocked_by_dependencies"
+    }
+  },
+  "model_calls": 1,
+  "tokens": 1315,
+  "reported_cost": 0.004861,
+  "missing_costs": 0,
+  "final_goal_requires_assembly": true,
+  "automatic_initial_decomposition": false,
+  "mathlib": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/undergrad_meta_agent_v1/mathlib",
+  "lean_version": "4.28.0"
+}

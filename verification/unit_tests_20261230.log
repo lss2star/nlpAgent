@@ -1,0 +1,20 @@
+test_allow_standard_axioms (test_agent.AgentTests.test_allow_standard_axioms) ... ok
+test_citation_source_mismatch (test_agent.AgentTests.test_citation_source_mismatch) ... ok
+test_false_auxiliary_returns_to_parent (test_agent.AgentTests.test_false_auxiliary_returns_to_parent) ... ok
+test_host_citation (test_agent.AgentTests.test_host_citation) ... ok
+test_initial_empty_citation (test_agent.AgentTests.test_initial_empty_citation) ... ok
+test_no_sorry_in_model_proof (test_agent.AgentTests.test_no_sorry_in_model_proof) ... ok
+test_ordinary_lemma_call_allowed (test_agent.AgentTests.test_ordinary_lemma_call_allowed) ... ok
+test_pending_child_precedes_parent (test_agent.AgentTests.test_pending_child_precedes_parent) ... ok
+test_proof_cannot_call_host_closer (test_agent.AgentTests.test_proof_cannot_call_host_closer) ... ok
+test_proof_cannot_call_host_export (test_agent.AgentTests.test_proof_cannot_call_host_export) ... ok
+test_reject_sorry (test_agent.AgentTests.test_reject_sorry) ... ok
+test_unrelated_certificate_not_accepted (test_agent.AgentTests.test_unrelated_certificate_not_accepted) ... ok
+test_verified_declaration_metadata_is_host_evidence (test_agent.AvailableLemmaCitationTests.test_verified_declaration_metadata_is_host_evidence) ... ok
+test_actual_captured_state_is_lean_evidence (test_agent.CapturedCitationTests.test_actual_captured_state_is_lean_evidence) ... ok
+test_proposed_statement_not_tool_evidence (test_agent.CapturedCitationTests.test_proposed_statement_not_tool_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK

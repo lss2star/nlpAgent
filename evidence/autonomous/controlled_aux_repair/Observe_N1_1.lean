@@ -1,0 +1,12 @@
+import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.SpecificLimits.Basic
+import WorkflowSupport
+import InputModule
+import LemmaType_N1
+open scoped Topology
+theorem Observation : AuxType_N1 := by
+  trace_state

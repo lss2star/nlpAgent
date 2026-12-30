@@ -1,0 +1,234 @@
+[
+  {
+    "run": "composition_free",
+    "passed": true,
+    "module_count": 4,
+    "results": [
+      {
+        "module": "WorkflowSupport",
+        "exit_code": 0,
+        "text": "",
+        "seconds": 9.641
+      },
+      {
+        "module": "InputModule",
+        "exit_code": 0,
+        "text": "'InputTarget' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 8.555
+      },
+      {
+        "module": "Proof_Root_2",
+        "exit_code": 0,
+        "text": "'Solved_Root' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_Root : InputTarget :=\nfun V W U [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] T S hT hS ⦃x y⦄\n    hxy =>\n  id\n    (fun hxy =>\n      sub_eq_zero.mp\n        (hT (x - y)\n          (hS (T (x - y))\n            (Eq.mpr\n              (id\n                (Eq.trans (congrFun' (congrArg Eq (Eq.trans (congrArg (⇑S) (map_sub T x y)) (map_sub S (T x) (T y)))) 0)\n                  Solved_Root._simp_1_1))\n              hxy))))\n    hxy\n",
+        "seconds": 4.125
+      },
+      {
+        "module": "Final",
+        "exit_code": 0,
+        "text": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 4.146
+      }
+    ],
+    "API_calls": 0
+  },
+  {
+    "run": "composition_managed",
+    "passed": true,
+    "module_count": 8,
+    "results": [
+      {
+        "module": "WorkflowSupport",
+        "exit_code": 0,
+        "text": "",
+        "seconds": 2.639
+      },
+      {
+        "module": "InputModule",
+        "exit_code": 0,
+        "text": "'InputTarget' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 3.909
+      },
+      {
+        "module": "Capture_Root_2",
+        "exit_code": 0,
+        "text": "WORKFLOW_GOALS_JSON: [{\"actual_state\":\"V W U : Type\\ninst✝⁵ : AddCommGroup V\\ninst✝⁴ : Module ℝ V\\ninst✝³ : AddCommGroup W\\ninst✝² : Module ℝ W\\ninst✝¹ : AddCommGroup U\\ninst✝ : Module ℝ U\\nT : V →ₗ[ℝ] W\\nS : W →ₗ[ℝ] U\\nhT : ∀ (v : V), T v = 0 → v = 0\\nhS : ∀ (w : W), S w = 0 → w = 0\\nx y : V\\nhxy : (S ∘ₗ T) x = (S ∘ₗ T) y\\n⊢ S (T (x - y)) = 0\",\"closed_type\":\"∀ (V W U : Type) [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : AddCommGroup W] [inst_3 : Module ℝ W]\\n  [inst_4 : AddCommGroup U] [inst_5 : Module ℝ U] (T : V →ₗ[ℝ] W) (S : W →ₗ[ℝ] U),\\n  (∀ (v : V), T v = 0 → v = 0) → (∀ (w : W), S w = 0 → w = 0) → ∀ ⦃x y : V⦄, (S ∘ₗ T) x = (S ∘ₗ T) y → S (T (x - y)) = 0\",\"name\":\"CaptureScaffoldCapture_Root_2.Goal.g0\",\"same_as_parent\":false}]\n/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/final_paper_20261230/repository/verification/compiled/composition_managed/Capture_Root_2.lean:11:8: warning: declaration uses `sorry`\n",
+        "seconds": 3.865
+      },
+      {
+        "module": "Capture_N1_4",
+        "exit_code": 0,
+        "text": "WORKFLOW_GOALS_JSON: [{\"actual_state\":\"V W U : Type\\ninst✝⁵ : AddCommGroup V\\ninst✝⁴ : Module ℝ V\\ninst✝³ : AddCommGroup W\\ninst✝² : Module ℝ W\\ninst✝¹ : AddCommGroup U\\ninst✝ : Module ℝ U\\nT : V →ₗ[ℝ] W\\nS : W →ₗ[ℝ] U\\nhT : ∀ (v : V), T v = 0 → v = 0\\nhS : ∀ (w : W), S w = 0 → w = 0\\nx y : V\\nhxy : (S ∘ₗ T) x = (S ∘ₗ T) y\\n⊢ S (T x) = S (T y)\",\"closed_type\":\"∀ (V W U : Type) [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : AddCommGroup W] [inst_3 : Module ℝ W]\\n  [inst_4 : AddCommGroup U] [inst_5 : Module ℝ U] (T : V →ₗ[ℝ] W) (S : W →ₗ[ℝ] U),\\n  (∀ (v : V), T v = 0 → v = 0) → (∀ (w : W), S w = 0 → w = 0) → ∀ ⦃x y : V⦄, (S ∘ₗ T) x = (S ∘ₗ T) y → S (T x) = S (T y)\",\"name\":\"CaptureScaffoldCapture_N1_4.Goal.g0\",\"same_as_parent\":false}]\n/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/final_paper_20261230/repository/verification/compiled/composition_managed/Capture_N1_4.lean:12:8: warning: declaration uses `sorry`\n",
+        "seconds": 3.947
+      },
+      {
+        "module": "Proof_N2_6",
+        "exit_code": 0,
+        "text": "'Solved_N2' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_N2 : CaptureScaffoldCapture_N1_4.Goal.g0 :=\nfun V W U [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] T S hT hS ⦃x y⦄\n    hxy =>\n  hxy\n",
+        "seconds": 3.927
+      },
+      {
+        "module": "Proof_N1_7",
+        "exit_code": 0,
+        "text": "'Solved_N1' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_N1 : CaptureScaffoldCapture_Root_2.Goal.g0 :=\nfun V W U [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] T S hT hS ⦃x y⦄\n    hxy =>\n  Eq.mpr (id (congrArg (fun _a => S _a = 0) (map_sub T x y)))\n    (Eq.mpr (id (congrArg (fun _a => _a = 0) (map_sub S (T x) (T y))))\n      (sub_eq_zero.mpr (Solved_N2 V W U T S hT hS hxy)))\n",
+        "seconds": 3.953
+      },
+      {
+        "module": "Proof_Root_8",
+        "exit_code": 0,
+        "text": "'Solved_Root' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_Root : InputTarget :=\nfun V W U [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] T S hT hS ⦃x y⦄\n    hxy =>\n  sub_eq_zero.mp (hT (x - y) (hS (T (x - y)) (Solved_N1 V W U T S hT hS hxy)))\n",
+        "seconds": 3.979
+      },
+      {
+        "module": "Final",
+        "exit_code": 0,
+        "text": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 3.94
+      }
+    ],
+    "API_calls": 0
+  },
+  {
+    "run": "model_added_lemma",
+    "passed": true,
+    "module_count": 6,
+    "results": [
+      {
+        "module": "WorkflowSupport",
+        "exit_code": 0,
+        "text": "",
+        "seconds": 2.641
+      },
+      {
+        "module": "InputModule",
+        "exit_code": 0,
+        "text": "'InputTarget' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 3.947
+      },
+      {
+        "module": "LemmaType_N1",
+        "exit_code": 0,
+        "text": "'AuxType_N1' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 3.99
+      },
+      {
+        "module": "Proof_N1_3",
+        "exit_code": 0,
+        "text": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/final_paper_20261230/repository/verification/compiled/model_added_lemma/Proof_N1_3.lean:12:2: warning: Try this: intro V W _ _ _ _ T hT x y hxy\n'Solved_N1' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_N1 : AuxType_N1 :=\nfun V W [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] T hT ⦃x y⦄ hxy =>\n  have hzero :=\n    Eq.mpr (id (congrArg (fun _a => _a = 0) (map_sub T x y)))\n      (Eq.mpr (id (congrArg (fun _a => _a - T y = 0) hxy))\n        (Eq.mpr (id (congrArg (fun _a => _a = 0) (sub_self (T y)))) (Eq.refl 0)));\n  have hsub := hT (x - y) hzero;\n  sub_eq_zero.mp hsub\n",
+        "seconds": 6.908
+      },
+      {
+        "module": "Proof_Root_4",
+        "exit_code": 0,
+        "text": "'Solved_Root' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_Root : InputTarget :=\nfun V W U [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] T S hT hS =>\n  have hTi := Solved_N1 V W T hT;\n  have hSi := Solved_N1 W U S hS;\n  fun ⦃x y⦄ hxy => hTi (hSi hxy)\n",
+        "seconds": 4.746
+      },
+      {
+        "module": "Final",
+        "exit_code": 0,
+        "text": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 9.396
+      }
+    ],
+    "API_calls": 0
+  },
+  {
+    "run": "controlled_aux_repair",
+    "passed": true,
+    "module_count": 8,
+    "results": [
+      {
+        "module": "WorkflowSupport",
+        "exit_code": 0,
+        "text": "",
+        "seconds": 3.564
+      },
+      {
+        "module": "InputModule",
+        "exit_code": 0,
+        "text": "'InputTarget' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 12.542
+      },
+      {
+        "module": "LemmaType_N1",
+        "exit_code": 0,
+        "text": "'AuxType_N1' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 6.951
+      },
+      {
+        "module": "Proof_N1_3",
+        "exit_code": 0,
+        "text": "'Refuted_N1' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Refuted_N1 : ¬AuxType_N1 :=\nfun h =>\n  have hi := h 0 (of_eq_true (eq_self 0));\n  have he := hi (of_eq_true (eq_self 0));\n  False.elim\n    (Eq.mp\n      (eq_false\n        (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)\n          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false)))\n      he)\n",
+        "seconds": 4.224
+      },
+      {
+        "module": "LemmaType_N2",
+        "exit_code": 0,
+        "text": "'AuxType_N2' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 4.018
+      },
+      {
+        "module": "Proof_N2_5",
+        "exit_code": 0,
+        "text": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/final_paper_20261230/repository/verification/compiled/controlled_aux_repair/Proof_N2_5.lean:14:2: warning: Try this: intro V W _ _ _ _ T hT x y hxy\n'Solved_N2' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_N2 : AuxType_N2 :=\nfun V W [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] T hT ⦃x y⦄ hxy =>\n  sub_eq_zero.mp\n    (hT (x - y)\n      (Eq.mpr (id (congrArg (fun _a => _a = 0) (map_sub T x y)))\n        (Eq.mpr (id (congrArg (fun _a => _a - T y = 0) hxy))\n          (Eq.mpr (id (congrArg (fun _a => _a = 0) (sub_self (T y)))) (Eq.refl 0)))))\n",
+        "seconds": 4.109
+      },
+      {
+        "module": "Proof_Root_6",
+        "exit_code": 0,
+        "text": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/final_paper_20261230/repository/verification/compiled/controlled_aux_repair/Proof_Root_6.lean:15:2: warning: Try this: intro V W U _ _ _ _ _ _ T S hT hS x y hxy\n'Solved_Root' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_Root : InputTarget :=\nfun V W U [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] T S hT hS ⦃x y⦄\n    hxy =>\n  Solved_N2 V W T hT (Solved_N2 W U S hS hxy)\n",
+        "seconds": 3.998
+      },
+      {
+        "module": "Final",
+        "exit_code": 0,
+        "text": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 4.16
+      }
+    ],
+    "API_calls": 0
+  },
+  {
+    "run": "bound_revised",
+    "passed": true,
+    "module_count": 6,
+    "results": [
+      {
+        "module": "WorkflowSupport",
+        "exit_code": 0,
+        "text": "",
+        "seconds": 2.691
+      },
+      {
+        "module": "InputModule",
+        "exit_code": 0,
+        "text": "'InputTarget' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 3.966
+      },
+      {
+        "module": "Capture_Root_2",
+        "exit_code": 0,
+        "text": "WORKFLOW_GOALS_JSON: [{\"actual_state\":\"a b c : ℝ\\nhab : |a| ≤ b\\nhbc : b ≤ c\\n⊢ b ≤ c\",\"closed_type\":\"∀ (a b c : ℝ), |a| ≤ b → b ≤ c → b ≤ c\",\"name\":\"CaptureScaffoldCapture_Root_2.Goal.g0\",\"same_as_parent\":false}]\n/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/final_paper_20261230/repository/verification/compiled/bound_revised/Capture_Root_2.lean:11:8: warning: declaration uses `sorry`\n",
+        "seconds": 4.583
+      },
+      {
+        "module": "Proof_N1_4",
+        "exit_code": 0,
+        "text": "'Solved_N1' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_N1 : CaptureScaffoldCapture_Root_2.Goal.g0 :=\nfun a b c hab hbc => hbc\n",
+        "seconds": 4.663
+      },
+      {
+        "module": "Proof_Root_5",
+        "exit_code": 0,
+        "text": "'Solved_Root' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_Root : InputTarget :=\nfun a b c hab hbc => le_trans hab (Solved_N1 a b c hab hbc)\n",
+        "seconds": 4.398
+      },
+      {
+        "module": "Final",
+        "exit_code": 0,
+        "text": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 4.347
+      }
+    ],
+    "API_calls": 0
+  }
+]

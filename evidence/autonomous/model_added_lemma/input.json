@@ -1,0 +1,7 @@
+{
+  "statement": "∀ (V W U : Type) [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] (T : V →ₗ[ℝ] W) (S : W →ₗ[ℝ] U), (∀ v, T v = 0 → v = 0) → (∀ w, S w = 0 → w = 0) → Function.Injective (S.comp T)",
+  "condition": "managed",
+  "initial_auxiliaries": [],
+  "max_calls": 14,
+  "wall_limit_seconds": 900
+}

@@ -1,0 +1,10 @@
+{
+  "arxiv.sty": {
+    "url": "https://raw.githubusercontent.com/kourgeorge/arxiv-style/master/arxiv.sty",
+    "sha256": "5ca551dbda41573265dd8c1e9c983ba9729f7d4070a9f1503dd8c7fd65d1dc46"
+  },
+  "ARXIV_STYLE_LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/kourgeorge/arxiv-style/master/License.txt",
+    "sha256": "30341c1894f9f766c1969a808d8e81d46d88108456571f4dc0f1f2937a3f6c84"
+  }
+}

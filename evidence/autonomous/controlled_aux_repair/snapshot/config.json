@@ -1,0 +1,12 @@
+{
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "lean_version": "4.28.0",
+  "imports": [
+    "Mathlib.LinearAlgebra.LinearIndependent.Basic",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Analysis.SpecificLimits.Basic"
+  ]
+}

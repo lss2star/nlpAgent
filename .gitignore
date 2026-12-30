@@ -1,0 +1,10 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+vendor/
+runs/
+verification/compiled/
+.DS_Store

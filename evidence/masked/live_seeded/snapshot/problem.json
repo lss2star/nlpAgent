@@ -1,0 +1,52 @@
+{
+  "title": "영핵 조건과 합성 단사성",
+  "origin": "교과서 수준 표준 정리의 개발용 구성; 특정 교과서 문구를 복제한 자료가 아님",
+  "nodes": [
+    {
+      "id": "L1",
+      "title": "선형사상의 차 보존",
+      "deps": [],
+      "given": true,
+      "statement": "∀ (V W : Type) [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] (T : V →ₗ[ℝ] W) (x y : V), T (x-y) = T x - T y",
+      "proof": "intro V W _ _ _ _ T x y\nexact map_sub T x y"
+    },
+    {
+      "id": "L2",
+      "title": "차가 0이면 두 원소가 같음",
+      "deps": [],
+      "given": true,
+      "statement": "∀ (V : Type) [AddCommGroup V] (x y : V), x-y=0 → x=y",
+      "proof": "intro V _ x y h\nexact sub_eq_zero.mp h"
+    },
+    {
+      "id": "L3",
+      "title": "합성의 영핵 조건",
+      "deps": [],
+      "given": false,
+      "statement": "∀ (V W U : Type) [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] (T : V →ₗ[ℝ] W) (S : W →ₗ[ℝ] U), (∀ v, T v = 0 → v = 0) → (∀ w, S w = 0 → w = 0) → ∀ v, S (T v) = 0 → v = 0",
+      "initial_attempt": "intro V W U _ _ _ _ _ _ T S hT hS v hv\nexact hT v hv"
+    },
+    {
+      "id": "L4",
+      "title": "합성의 단사성",
+      "deps": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "given": false,
+      "statement": "∀ (V W U : Type) [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] (T : V →ₗ[ℝ] W) (S : W →ₗ[ℝ] U), (∀ v, T v = 0 → v = 0) → (∀ w, S w = 0 → w = 0) → Function.Injective (fun x => S (T x))",
+      "initial_attempt": "intro V W U _ _ _ _ _ _ T S hT hS x y hxy\nexact hxy"
+    }
+  ],
+  "target": "∀ (V W U : Type) [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] (T : V →ₗ[ℝ] W) (S : W →ₗ[ℝ] U), (∀ v, T v = 0 → v = 0) → (∀ w, S w = 0 → w = 0) → Function.Injective (S.comp T)",
+  "assembly": "intro V W U _ _ _ _ _ _ T S hT hS\nexact L4 V W U T S hT hS",
+  "hidden": [
+    "L3",
+    "L4"
+  ],
+  "limits": [
+    "개발자가 의존관계를 제공한 계획이며 자동 분해 평가가 아님",
+    "숨긴 증명의 재구성 평가이며 새로운 수학 정리의 발견 평가가 아님"
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "trials": [
+    {
+      "run": "composition_free",
+      "status": "verified",
+      "api_requests": 1,
+      "api_responses": 1,
+      "reported_cost": 0.007431,
+      "tokens": 1695,
+      "node_count": 1,
+      "actual_lean_goal_exports": 0,
+      "model_lemma_additions": 0,
+      "host_rejections": 0,
+      "candidate_outcomes": {
+        "verified": 1
+      },
+      "refuted_auxiliaries": 0,
+      "replans": 0,
+      "controlled_faults": 0,
+      "final_certificate": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "event_indices": {
+        "decision": [
+          8
+        ],
+        "lemma_added": [],
+        "actual_goals_registered": [],
+        "candidate_result": [
+          10
+        ],
+        "node_refuted": [],
+        "replan_required": [],
+        "parent_assembly_requested": [],
+        "finish": [
+          13
+        ]
+      }
+    },
+    {
+      "run": "composition_managed",
+      "status": "verified",
+      "api_requests": 6,
+      "api_responses": 6,
+      "reported_cost": 0.0434285,
+      "tokens": 11564,
+      "node_count": 3,
+      "actual_lean_goal_exports": 2,
+      "model_lemma_additions": 0,
+      "host_rejections": 3,
+      "candidate_outcomes": {
+        "verified": 3
+      },
+      "refuted_auxiliaries": 0,
+      "replans": 0,
+      "controlled_faults": 0,
+      "final_certificate": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "event_indices": {
+        "decision": [
+          8,
+          16,
+          21,
+          26,
+          34,
+          39
+        ],
+        "lemma_added": [],
+        "actual_goals_registered": [
+          11,
+          29
+        ],
+        "candidate_result": [
+          41,
+          45,
+          49
+        ],
+        "node_refuted": [],
+        "replan_required": [],
+        "parent_assembly_requested": [
+          43,
+          47
+        ],
+        "finish": [
+          52
+        ]
+      }
+    },
+    {
+      "run": "bound_actual_goals",
+      "status": "unresolved_budget_or_time",
+      "api_requests": 14,
+      "api_responses": 14,
+      "reported_cost": 0.0811615,
+      "tokens": 21142,
+      "node_count": 10,
+      "actual_lean_goal_exports": 7,
+      "model_lemma_additions": 0,
+      "host_rejections": 7,
+      "candidate_outcomes": {},
+      "refuted_auxiliaries": 0,
+      "replans": 0,
+      "controlled_faults": 0,
+      "final_certificate": null,
+      "event_indices": {
+        "decision": [
+          8,
+          16,
+          21,
+          29,
+          34,
+          42,
+          47,
+          55,
+          60,
+          68,
+          73,
+          81,
+          86,
+          94
+        ],
+        "lemma_added": [],
+        "actual_goals_registered": [
+          11,
+          24,
+          37,
+          50,
+          63,
+          76,
+          89
+        ],
+        "candidate_result": [],
+        "node_refuted": [],
+        "replan_required": [],
+        "parent_assembly_requested": [],
+        "finish": [
+          96
+        ]
+      }
+    },
+    {
+      "run": "model_added_lemma",
+      "status": "verified",
+      "api_requests": 4,
+      "api_responses": 4,
+      "reported_cost": 0.025021500000000002,
+      "tokens": 6984,
+      "node_count": 2,
+      "actual_lean_goal_exports": 0,
+      "model_lemma_additions": 1,
+      "host_rejections": 1,
+      "candidate_outcomes": {
+        "verified": 2
+      },
+      "refuted_auxiliaries": 0,
+      "replans": 0,
+      "controlled_faults": 0,
+      "final_certificate": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "event_indices": {
+        "decision": [
+          8,
+          15,
+          22,
+          27
+        ],
+        "lemma_added": [
+          10
+        ],
+        "actual_goals_registered": [],
+        "candidate_result": [
+          17,
+          29
+        ],
+        "node_refuted": [],
+        "replan_required": [],
+        "parent_assembly_requested": [],
+        "finish": [
+          32
+        ]
+      }
+    },
+    {
+      "run": "controlled_aux_repair",
+      "status": "verified",
+      "api_requests": 6,
+      "api_responses": 6,
+      "reported_cost": 0.0467535,
+      "tokens": 12921,
+      "node_count": 3,
+      "actual_lean_goal_exports": 0,
+      "model_lemma_additions": 2,
+      "host_rejections": 1,
+      "candidate_outcomes": {
+        "verified": 3
+      },
+      "refuted_auxiliaries": 1,
+      "replans": 1,
+      "controlled_faults": 1,
+      "final_certificate": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "event_indices": {
+        "decision": [
+          9,
+          16,
+          25,
+          32,
+          39,
+          44
+        ],
+        "lemma_added": [
+          11,
+          27
+        ],
+        "actual_goals_registered": [],
+        "candidate_result": [
+          18,
+          34,
+          46
+        ],
+        "node_refuted": [
+          19
+        ],
+        "replan_required": [
+          20
+        ],
+        "parent_assembly_requested": [],
+        "finish": [
+          49
+        ]
+      }
+    },
+    {
+      "run": "bound_revised",
+      "status": "verified",
+      "api_requests": 3,
+      "api_responses": 3,
+      "reported_cost": 0.0143705,
+      "tokens": 4331,
+      "node_count": 2,
+      "actual_lean_goal_exports": 1,
+      "model_lemma_additions": 0,
+      "host_rejections": 1,
+      "candidate_outcomes": {
+        "verified": 2
+      },
+      "refuted_auxiliaries": 0,
+      "replans": 0,
+      "controlled_faults": 0,
+      "final_certificate": "'final_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "event_indices": {
+        "decision": [
+          8,
+          16,
+          21
+        ],
+        "lemma_added": [],
+        "actual_goals_registered": [
+          11
+        ],
+        "candidate_result": [
+          23,
+          27
+        ],
+        "node_refuted": [],
+        "replan_required": [],
+        "parent_assembly_requested": [
+          25
+        ],
+        "finish": [
+          30
+        ]
+      }
+    }
+  ],
+  "total_API_requests": 34,
+  "total_tokens": 58637,
+  "total_reported_cost": 0.2181665,
+  "independent_generalization_evaluation": false,
+  "interpretation": [
+    "six developer-selected runs, including a failed pre-fix run and a post-development replay",
+    "managed conditions explicitly request observable decomposition or add-lemma; not unconstrained discovery frequency",
+    "controlled_aux_repair has an experimenter-injected false auxiliary, not a spontaneous model error",
+    "proof equivalence or matching reference code not required; final target has independent Lean axiom check"
+  ]
+}

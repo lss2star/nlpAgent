@@ -1,0 +1,7 @@
+{
+  "statement": "∀ (a b c : ℝ), |a| ≤ b → b ≤ c → |a| ≤ c",
+  "condition": "managed",
+  "initial_auxiliaries": [],
+  "max_calls": 10,
+  "wall_limit_seconds": 600
+}

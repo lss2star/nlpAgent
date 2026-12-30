@@ -1,0 +1,56 @@
+{
+  "nodes": {
+    "Root": {
+      "id": "Root",
+      "statement": "InputTarget",
+      "closed_type": "∀ (V W U : Type) [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] (T : V →ₗ[ℝ] W) (S : W →ₗ[ℝ] U), (∀ v, T v = 0 → v = 0) → (∀ w, S w = 0 → w = 0) → Function.Injective (S.comp T)",
+      "status": "verified",
+      "parent": null,
+      "children": [],
+      "history": [
+        {
+          "source": "lean",
+          "kind": "initial_observation",
+          "result": {
+            "exit_code": 1,
+            "text": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/composition_free/Observe_Root_0.lean:10:37: error: unsolved goals\n⊢ InputTarget\n⊢ InputTarget\n",
+            "seconds": 4.084452709066682,
+            "file": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/composition_free/Observe_Root_0.lean",
+            "source_sha256": "fdc03ea0120d74cfbf6d56a831cd4ee5adebe53f5f8495206f20f2f36699fe6e"
+          },
+          "solution_attempt": false
+        },
+        {
+          "source": "lean",
+          "kind": "candidate",
+          "proof": "intro V W U _ _ _ _ _ _ T S hT hS x y hxy\nchange S (T x) = S (T y) at hxy\napply sub_eq_zero.mp\napply hT\napply hS\nsimpa only [map_sub, sub_eq_zero] using hxy",
+          "result": {
+            "exit_code": 0,
+            "text": "'Solved_Root' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_Root : InputTarget :=\nfun V W U [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] T S hT hS ⦃x y⦄\n    hxy =>\n  id\n    (fun hxy =>\n      sub_eq_zero.mp\n        (hT (x - y)\n          (hS (T (x - y))\n            (Eq.mpr\n              (id\n                (Eq.trans (congrFun' (congrArg Eq (Eq.trans (congrArg (⇑S) (map_sub T x y)) (map_sub S (T x) (T y)))) 0)\n                  Solved_Root._simp_1_1))\n              hxy))))\n    hxy\n",
+            "seconds": 3.8001592500368133,
+            "file": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/composition_free/Proof_Root_2.lean",
+            "source_sha256": "bc64250adcdb27cf519fe9f205d4f2be65a4bdd4f2040e6c993beb029950c0fe",
+            "status": "verified",
+            "negative": false,
+            "node": "Root",
+            "proof": "intro V W U _ _ _ _ _ _ T S hT hS x y hxy\nchange S (T x) = S (T y) at hxy\napply sub_eq_zero.mp\napply hT\napply hS\nsimpa only [map_sub, sub_eq_zero] using hxy"
+          }
+        }
+      ],
+      "seen": [
+        "7a051e1ee53477ae664690101de133e00549fa1a14275b2777d8b2eec37a8f14"
+      ],
+      "plan": null,
+      "proof": "intro V W U _ _ _ _ _ _ T S hT hS x y hxy\nchange S (T x) = S (T y) at hxy\napply sub_eq_zero.mp\napply hT\napply hS\nsimpa only [map_sub, sub_eq_zero] using hxy",
+      "certificate": {
+        "module": "Proof_Root_2",
+        "name": "Solved_Root",
+        "source_sha256": "bc64250adcdb27cf519fe9f205d4f2be65a4bdd4f2040e6c993beb029950c0fe",
+        "target": "InputTarget"
+      }
+    }
+  },
+  "verified": [
+    "Root"
+  ]
+}

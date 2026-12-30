@@ -1,0 +1,89 @@
+{
+  "trials": [
+    {
+      "run": "live_seeded",
+      "status": "verified",
+      "api_responses": 3,
+      "decision_calls": 3,
+      "tokens": 5940,
+      "reported_cost": 0.0191205,
+      "host_rejections": [
+        {
+          "node": "L3",
+          "reason": "바깥쪽 by를 제외한 증명 본문만 필요"
+        }
+      ],
+      "lean_outcomes": {
+        "verified": 4,
+        "candidate_failed": 2
+      },
+      "L3_referenced_by_L4": false,
+      "node_statuses": {
+        "L1": "verified",
+        "L2": "verified",
+        "L3": "verified",
+        "L4": "verified"
+      },
+      "interpretation": "L3 reference is an explicit code reference, not proof that every listed dependency was logically necessary"
+    },
+    {
+      "run": "live_hidden_reuse",
+      "status": "verified",
+      "api_responses": 5,
+      "decision_calls": 5,
+      "tokens": 9224,
+      "reported_cost": 0.031190000000000002,
+      "host_rejections": [
+        {
+          "node": "L3",
+          "reason": "바깥쪽 by를 제외한 증명 본문만 필요"
+        },
+        {
+          "node": "L3",
+          "reason": "invented diagnostic citation"
+        }
+      ],
+      "lean_outcomes": {
+        "verified": 4,
+        "candidate_failed": 1
+      },
+      "L3_referenced_by_L4": true,
+      "node_statuses": {
+        "L1": "verified",
+        "L2": "verified",
+        "L3": "verified",
+        "L4": "verified"
+      },
+      "interpretation": "L3 reference is an explicit code reference, not proof that every listed dependency was logically necessary"
+    },
+    {
+      "run": "live_false_auxiliary",
+      "status": "unresolved",
+      "api_responses": 1,
+      "decision_calls": 1,
+      "tokens": 1315,
+      "reported_cost": 0.004861,
+      "host_rejections": [],
+      "lean_outcomes": {
+        "candidate_failed": 1,
+        "verified": 1
+      },
+      "L3_referenced_by_L4": false,
+      "node_statuses": {
+        "Bad": "refuted",
+        "Downstream": "blocked_by_dependencies"
+      },
+      "interpretation": "L3 reference is an explicit code reference, not proof that every listed dependency was logically necessary"
+    }
+  ],
+  "total_API_responses": 9,
+  "total_reported_cost": 0.0551715,
+  "total_tokens": 16479,
+  "limits": [
+    "three small developer-selected trials, not a statistical performance comparison",
+    "initial DAG supplied by developer",
+    "reuse instruction changed in hidden-reuse condition; no independent causal conclusion",
+    "false auxiliary trial uses a deliberately false intermediate goal and trivial downstream fixture; it is not a full theorem-repair benchmark",
+    "post-experiment citation-source patch unit-tested, not rerun through API"
+  ]
+}

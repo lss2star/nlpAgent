@@ -1,0 +1,120 @@
+{
+  "nodes": {
+    "Root": {
+      "id": "Root",
+      "statement": "InputTarget",
+      "closed_type": "∀ (V W U : Type) [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] (T : V →ₗ[ℝ] W) (S : W →ₗ[ℝ] U), (∀ v, T v = 0 → v = 0) → (∀ w, S w = 0 → w = 0) → Function.Injective (S.comp T)",
+      "status": "verified",
+      "parent": null,
+      "children": [
+        "N1"
+      ],
+      "history": [
+        {
+          "source": "lean",
+          "kind": "initial_observation",
+          "result": {
+            "exit_code": 1,
+            "text": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/model_added_lemma/Observe_Root_0.lean:10:37: error: unsolved goals\n⊢ InputTarget\n⊢ InputTarget\n",
+            "seconds": 4.629040750092827,
+            "file": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/model_added_lemma/Observe_Root_0.lean",
+            "source_sha256": "fdc03ea0120d74cfbf6d56a831cd4ee5adebe53f5f8495206f20f2f36699fe6e"
+          },
+          "solution_attempt": false
+        },
+        {
+          "source": "host",
+          "kind": "lemma_registered",
+          "text": "{\"child\": \"N1\", \"statement\": \"∀ (V W : Type) [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] (T : V →ₗ[ℝ] W), (∀ v, T v = 0 → v = 0) → Function.Injective T\", \"reason\": \"선형사상의 영핵 조건에서 단사성을 얻는 중간 관계를 등록한다. 함수값이 같은 두 벡터의 차에 영핵 조건을 적용해 증명할 수 있다. 검증 후 부모에서 T와 S 각각에 재사용하고 두 단사성을 합성한다.\"}"
+        },
+        {
+          "source": "host",
+          "kind": "rejection",
+          "text": "근거 출처 또는 정확한 인용 불일치"
+        },
+        {
+          "source": "lean",
+          "kind": "candidate",
+          "proof": "intro V W U _ _ _ _ _ _ T S hT hS\nhave hTi : Function.Injective T := Solved_N1 V W T hT\nhave hSi : Function.Injective S := Solved_N1 W U S hS\nintro x y hxy\napply hTi\napply hSi\nexact hxy",
+          "result": {
+            "exit_code": 0,
+            "text": "'Solved_Root' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_Root : InputTarget :=\nfun V W U [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] [AddCommGroup U] [Module ℝ U] T S hT hS =>\n  have hTi := Solved_N1 V W T hT;\n  have hSi := Solved_N1 W U S hS;\n  fun ⦃x y⦄ hxy => hTi (hSi hxy)\n",
+            "seconds": 4.416496374993585,
+            "file": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/model_added_lemma/Proof_Root_4.lean",
+            "source_sha256": "a52dfa2554869a5dcf84a45096000bfabe78bff34100055dbeeb6ae59ac46a0a",
+            "status": "verified",
+            "negative": false,
+            "node": "Root",
+            "proof": "intro V W U _ _ _ _ _ _ T S hT hS\nhave hTi : Function.Injective T := Solved_N1 V W T hT\nhave hSi : Function.Injective S := Solved_N1 W U S hS\nintro x y hxy\napply hTi\napply hSi\nexact hxy"
+          }
+        }
+      ],
+      "seen": [
+        "191501cb7d6d9ec3731a4703f06605762c6e53e8a694b79ff8cc96e520c221e8",
+        "9deb1b12afe96049b85aa4cd11ef04f01614312a069276b3129d661a83c1af97"
+      ],
+      "plan": null,
+      "proof": "intro V W U _ _ _ _ _ _ T S hT hS\nhave hTi : Function.Injective T := Solved_N1 V W T hT\nhave hSi : Function.Injective S := Solved_N1 W U S hS\nintro x y hxy\napply hTi\napply hSi\nexact hxy",
+      "certificate": {
+        "module": "Proof_Root_4",
+        "name": "Solved_Root",
+        "source_sha256": "a52dfa2554869a5dcf84a45096000bfabe78bff34100055dbeeb6ae59ac46a0a",
+        "target": "InputTarget"
+      }
+    },
+    "N1": {
+      "id": "N1",
+      "statement": "AuxType_N1",
+      "closed_type": "∀ (V W : Type) [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] (T : V →ₗ[ℝ] W), (∀ v, T v = 0 → v = 0) → Function.Injective T",
+      "status": "verified",
+      "parent": "Root",
+      "children": [],
+      "history": [
+        {
+          "source": "lean",
+          "kind": "initial_observation",
+          "result": {
+            "exit_code": 1,
+            "text": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/model_added_lemma/Observe_N1_1.lean:11:36: error: unsolved goals\n⊢ AuxType_N1\n⊢ AuxType_N1\n",
+            "seconds": 4.294325749971904,
+            "file": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/model_added_lemma/Observe_N1_1.lean",
+            "source_sha256": "4fa9b807940d17a2f7b4346156ee31a112d5ae699a81586349c0e3bda315af36"
+          },
+          "solution_attempt": false
+        },
+        {
+          "source": "lean",
+          "kind": "candidate",
+          "proof": "intro V W _ _ _ _ T hT\nintro x y hxy\nhave hzero : T (x - y) = 0 := by\n  rw [map_sub, hxy, sub_self]\nhave hsub : x - y = 0 := hT (x - y) hzero\nexact sub_eq_zero.mp hsub",
+          "result": {
+            "exit_code": 0,
+            "text": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/model_added_lemma/Proof_N1_3.lean:12:2: warning: Try this: intro V W _ _ _ _ T hT x y hxy\n'Solved_N1' depends on axioms: [propext, Classical.choice, Quot.sound]\ntheorem Solved_N1 : AuxType_N1 :=\nfun V W [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] T hT ⦃x y⦄ hxy =>\n  have hzero :=\n    Eq.mpr (id (congrArg (fun _a => _a = 0) (map_sub T x y)))\n      (Eq.mpr (id (congrArg (fun _a => _a - T y = 0) hxy))\n        (Eq.mpr (id (congrArg (fun _a => _a = 0) (sub_self (T y)))) (Eq.refl 0)));\n  have hsub := hT (x - y) hzero;\n  sub_eq_zero.mp hsub\n",
+            "seconds": 4.310834583011456,
+            "file": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/autonomous_lemma_agent_20261218/runs/model_added_lemma/Proof_N1_3.lean",
+            "source_sha256": "910bf975ba6c15de4b027aca8810eb95ee58cabf3aaef4a12d4568a91ae1b76b",
+            "status": "verified",
+            "negative": false,
+            "node": "N1",
+            "proof": "intro V W _ _ _ _ T hT\nintro x y hxy\nhave hzero : T (x - y) = 0 := by\n  rw [map_sub, hxy, sub_self]\nhave hsub : x - y = 0 := hT (x - y) hzero\nexact sub_eq_zero.mp hsub"
+          }
+        }
+      ],
+      "seen": [
+        "f7ecd74b1b744ef301173c72f0c7fa0377edb2db27cd4e17c17d1cf7e5419472"
+      ],
+      "plan": null,
+      "origin": "model_proposed",
+      "proof": "intro V W _ _ _ _ T hT\nintro x y hxy\nhave hzero : T (x - y) = 0 := by\n  rw [map_sub, hxy, sub_self]\nhave hsub : x - y = 0 := hT (x - y) hzero\nexact sub_eq_zero.mp hsub",
+      "certificate": {
+        "module": "Proof_N1_3",
+        "name": "Solved_N1",
+        "source_sha256": "910bf975ba6c15de4b027aca8810eb95ee58cabf3aaef4a12d4568a91ae1b76b",
+        "target": "AuxType_N1"
+      }
+    }
+  },
+  "verified": [
+    "Root",
+    "N1"
+  ]
+}

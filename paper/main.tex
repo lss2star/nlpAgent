@@ -1,0 +1,212 @@
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage{fontspec}
+\usepackage{kotex}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.83,BoldFont=DejaVuSansMono-Bold.ttf]
+\setmainhangulfont{UnBatang.ttf}[BoldFont=UnBatangBold.ttf]
+\setsanshangulfont{UnDotum.ttf}[BoldFont=UnDotumBold.ttf]
+\setmonohangulfont{UnDotum.ttf}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx,booktabs,tabularx,longtable,array}
+\usepackage{fvextra}
+\usepackage{algorithm,algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{hyperref,url,bookmark}
+\usepackage{caption,placeins,needspace,enumitem}
+\hypersetup{hidelinks,unicode,pdftitle={Lean 기반 메타비평 에이전트의 보조 의무 생성과 복구},pdfauthor={이상수}}
+\renewcommand{\shorttitle}{Lean 기반 보조 의무 생성과 복구}
+\renewcommand{\headeright}{기말 프로젝트}
+\renewcommand{\undertitle}{Preprint}
+\renewcommand{\abstractname}{초록}
+\renewcommand{\refname}{참고문헌}
+\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}
+\floatname{algorithm}{의사코드}
+\algrenewcommand{\algorithmicrequire}{\textbf{입력:}}
+\algrenewcommand{\algorithmicensure}{\textbf{출력:}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1em}
+\AtBeginDocument{\fontsize{11}{14.6}\selectfont}
+\raggedbottom
+\emergencystretch=2em
+\definecolor{ink}{HTML}{183442}
+\definecolor{teal}{HTML}{087D83}
+\definecolor{lightteal}{HTML}{EEF7F6}
+\definecolor{orange}{HTML}{B56826}
+\definecolor{lightorange}{HTML}{FFF4E8}
+\definecolor{blue}{HTML}{365EAD}
+\definecolor{lightblue}{HTML}{EFF4FC}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\RepoURL}{https://github.com/lss2star/nlpAgent}
+\title{Lean 기반 메타비평 에이전트의\\보조 의무 생성과 복구: 실제 실행 기록을 통한 구현 평가}
+\author{이상수\\인공지능학과\quad 120260335}
+\date{2026년 12월 30일}
+\begin{document}
+\maketitle
+\begin{abstract}
+형식 증명 에이전트는 완성된 후보의 성공 여부뿐 아니라, 증명 도중 막힌 보조 명제를 어떻게 해결하고 전체 목표에 연결하는지 보여줄 필요가 있다. 본 프로젝트는 기존 API 언어모델의 제안, Python의 의무 관리, Lean의 실제 목표 관찰과 증명 검사를 연결하였다. 모델은 새 lemma를 제안하거나 전술을 적용하고, 호스트는 검증된 결과만 후속 증명에 재사용한다. 반증된 보조 의무는 원래 명제의 거짓으로 확대하지 않고 부모 계획의 수정 근거로 전달한다. 고정된 의무의 본문을 가린 실험 세 실행과 명제만 입력한 동적 의무 실험 여섯 실행을 분석하였다. 총 43개 API 응답에서 lemma 생성·재사용, 비문법적 재작성 실패의 수정, 통제된 잘못된 보조 명제의 교체와 전체 복구를 관찰했다. 동시에 부적절한 지시로 자명한 의무를 반복 분해해 중단한 사례도 확인했다. 본 결과는 제한된 사례의 실행 가능성과 실패 메커니즘을 보여주며, 성능 우위나 수학 전반의 일반화를 주장하지 않는다.
+\end{abstract}
+\keywords{정리 증명, Lean, 보조 의무, 메타비평, 에이전트, 실행 추적}
+
+\section{서론}
+명제 $P$를 입력했다고 해서 처음부터 $P$의 참거짓을 아는 것은 아니다. 입력 검사는 표현이 현재 환경에서 유효한 명제인지 확인하고, 증명 탐색은 그 뒤에 수행한다. 모델이 제출한 $P$의 증명이 검증되면 증명 완료이고, 정확한 부정 $\neg P$의 증명이 검증되면 반증이다. 어느 쪽도 얻지 못한 중단은 미해결이다. 이 구분 없이 모든 비통과 결과를 ``실패 후보''라고 부르면, 문법 오류와 수학적 전제 부족 및 탐색 정체를 구별하기 어렵다.
+
+특히 긴 증명에서는 정의와 기존 정리를 적용하고 중간 lemma들을 확보해야 한다. 중요한 질문은 미증명 의무가 생겼을 때 어떤 관계를 추가하고, 그것의 증명을 어떻게 수정하며, 검증된 결과를 부모 목표에 어떻게 재사용하는가이다. 예를 들어 선형사상의 함수값이 같다는 사실을 원소가 같다는 목표에 그대로 제출하면 문법은 맞아도 증명은 성립하지 않는다. 차의 상이 0이라는 관계와 영핵 조건의 연결이 필요하다. 다른 경우에는 필요 이상으로 강한 보조 주장을 선택한 것이 문제일 수 있다.
+
+본 프로젝트의 목표는 이러한 과정을 실행 가능한 에이전트로 구현하고 성공·중단 원인을 추적 가능하게 제시하는 것이다. 기여는 새로운 수학 원리나 기반 모델 학습이 아니라, (1) 보조 의무의 생성·검증·재사용·폐기 상태를 관리하는 제어기, (2) 실제 Lean 문맥을 보존한 하위 목표 검사, (3) 잘못된 의무와 반복 분해의 실제 기록에 기반한 분석이다. 코드와 실행 근거는 제출 첨부로 제공하며, 공개용 저장소 주소는 \url{https://github.com/lss2star/nlpAgent}이다. 상세 설계와 로그 위치 및 재현 절차는 부록에 정리한다.
+
+\section{배경과 연구 범위}
+LeanDojo는 프로그램을 통한 Lean 상호작용과 전제 검색을 위한 환경을 제공한다\cite{yang2023}. Lean Copilot은 증명 단계 제안, 목표 완성과 전제 선택을 지원한다\cite{song2024}. 본 프로젝트도 생성과 형식 검사의 반복을 사용하지만, 자체적인 대규모 벤치마크나 기존 방법 대비 우위를 주장하지 않는다. 초점은 보조 의무가 실제로 어디서 생기고, 그 실패 결과가 다음 선택에 어떻게 반영되는지 설명하는 데 있다.
+
+적용 범위는 실수 벡터공간의 선형사상·영핵·단사성과 간단한 경계 연결이다. \emph{Mathematics in Lean}의 선형대수 장은 선형사상과 핵 및 단사성의 관계를 다룬다\cite{mil}. 본 실험은 해당 수준의 표준 개념으로 구성한 문제이며 특정 교과서의 문장을 그대로 추출한 벤치마크는 아니다. 문서의 현재 버전과 실험의 고정 Mathlib 버전도 구분한다. 대학 1·2학년 대수·해석학 전체나 자연어 자동 형식화는 지원한다고 주장하지 않는다.
+
+모든 역할은 기록에 명시된 기존 API 모델 \code{openai/gpt-6.1-sol}을 사용한다. 별도 critic 모델이나 파인튜닝, 가중치 갱신은 없었다. 모델에 명제·실제 오류·지역 가정·명시적 점검 기준을 입력하고 응답을 받는다. 개발자가 설계한 것은 프롬프트, 도구 인터페이스, 수학적 점검 기준과 상태 전환이다. 사용자의 과거 평가는 설계 요구를 찾는 자료이며, 본문의 자동 실행을 사람이 직접 판정한 횟수로 계산하지 않는다. 기반 모델의 구체적인 Lean 학습 자료와 내부 지식을 이번 실험에서 확인하지 못했으므로, 한 사례의 성공을 일반적인 지식 보증으로 해석하지 않는다.
+
+\section{에이전트 설계}
+\subsection{역할과 실행 흐름}
+LLM은 증명 코드와 후속 행동을 제안한다. Python은 응답을 검사하고 도구를 호출하며 의무 상태를 갱신한다. Lean은 실제 목표와 진단을 반환하고 정확히 제출된 타입의 증명을 검사한다. 행동 JSON을 Python이 실행하는 구현이며 API의 native function calling을 사용한 것은 아니다. 그림~\ref{fig:pipeline}은 이 역할의 연결을 나타낸다.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ box/.style={draw=ink,rounded corners=2pt,align=center,text width=3.55cm,minimum height=12mm,inner sep=5pt},
+ host/.style={box,fill=lightblue,draw=blue},model/.style={box,fill=lightteal,draw=teal},
+ prover/.style={box,fill=lightorange,draw=orange},flow/.style={->,thick,draw=ink}]
+\node[host] (input) at (0,0) {1. 명제 $P$ 입력\\초기 의무 Root 하나};
+\node[prover] (initial) at (5.2,0) {2. 입력·환경 검사\\참거짓은 아직 미정};
+\node[model] (decision) at (10.4,0) {3. LLM 행동 선택\\코드·lemma·전술 제안};
+\node[host] (dispatch) at (10.4,-1.8) {4. Python 검사·실행\\형식·출처·허용 행동};
+\node[host] (register) at (5.2,-1.8) {5. 보조 의무 등록\\새 lemma 또는 Lean 실제 목표};
+\node[model] (child) at (0,-1.8) {6. child 코드 생성\\실제 오류에 따라 수정};
+\node[prover] (verify) at (0,-3.7) {7. 보조 증명·반증 검사\\검사 대상과 범위 기록};
+\node[host] (reuse) at (5.2,-3.7) {8. 부모에서 재사용\\prefix와 검증 결과 조립};
+\node[prover] (final) at (10.4,-3.7) {9. 원래 명제 재검증\\$P$ 또는 정확한 $\neg P$};
+\node[host] (replan) at (0,-5.5) {반증·조사 의무\\부모 계획을 바꾸어 재시도};
+\draw[flow] (input)--(initial);\draw[flow] (initial)--(decision);\draw[flow] (decision)--(dispatch);
+\draw[flow] (dispatch)--(register);
+\draw[flow] (register)--(child);\draw[flow] (child)--(verify);
+\draw[flow] (verify)--node[above,font=\scriptsize]{검증된 결과}(reuse);\draw[flow] (reuse)--(final);
+\draw[flow] (verify)--(replan);
+\draw[flow,draw=orange] (replan.west)--(-2.25,-5.5)--(-2.25,1.15)--(10.4,1.15)--(decision.north);
+\node[font=\scriptsize,text=orange] at (4,1.38) {부모 목표로 복귀하여 다른 접근 선택};
+\draw[flow,dashed] (dispatch.east)--(12.6,-1.8)--(12.6,-2.78)--(0,-2.78)--(verify.north);
+\node[font=\scriptsize,fill=white,inner sep=2pt] at (7,-2.78) {prove/refute는 바로 후보 검사};
+\node[font=\scriptsize,align=center,text=ink] at (7.8,-5.4) {LLM: 제안\quad Python: 관리·실행\quad Lean: 형식 검사\\검색·선언 조회는 필요할 때 선택하는 도구};
+\end{tikzpicture}
+\caption{현재 에이전트의 역할과 전달 경로. 직접 증명은 보조 의무 없이 완료할 수 있다. 보조 후보가 실패하면 같은 의무에서 수정하고, 반증·조사로 남으면 부모 계획을 바꾼다. 운영 상한은 별도로 적용한다.}
+\label{fig:pipeline}
+\end{figure}
+
+명제만 입력하는 실행의 초기 목록은 Root 하나다. 모델은 \code{prove/refute}, \code{add\_lemma}, \code{split}, \code{search/inspect}, \code{stop}을 선택할 수 있다. \code{add\_lemma}는 모델이 제안한 닫힌 Prop을 타입 검사한 뒤 등록한다. \code{split}은 전술 prefix를 실제로 실행하고 Lean이 남긴 $\Gamma\vdash Q$를 얻는다. Lean이 전체 증명 계획을 발명하는 것이 아니라 모델이 고른 접근의 충족되지 않은 조건이 드러나는 것이다.
+
+의무 상태는 pending, verified, refuted, needs\_investigation, retired 등으로 관리한다. 단순 후보 실패는 pending에 머물면서 실제 오류를 다음 요청에 전달한다. 검증된 child만 이름을 가진 theorem으로 제공한다. split child들이 해결되면 같은 prefix에 검증된 결과를 재적용하고 부모를 다시 검사한다. 새 lemma를 사용한 부모 본문은 모델이 작성한다. 보조 의무의 반증이나 조사 상태는 부모 계획을 해제하고 실제 대상·진단을 재계획 입력에 넣는다.
+
+\subsection{메타비평 기준과 신뢰 경계}
+메타비평은 모델의 설명을 정답으로 승인하는 별도 판정기가 아니다. 모델이 현재 증명을 어떤 기준으로 점검할지 명시하고, 가능한 주장을 실제 검사로 연결하는 역할이다. 표~\ref{tab:criteria}의 기준은 개발자가 수학적 원리와 실행 상태에 따라 작성했다. Mathlib이 제공한 공식 메타 규칙이나 학습된 새 가중치가 아니다.
+
+\begin{table}[htbp]\centering\small
+\caption{현재 기준의 근거와 실제 확인 방법}\label{tab:criteria}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{.19\linewidth}XX@{}}\toprule
+기준 & 점검할 관계 & 실행에서 확보할 근거\\\midrule
+전제 일치 & 정리가 요구하는 가정과 현재 문맥 & 선언 타입과 실제 하위 목표\\
+선형성·영핵 & $T(x-y)=0$과 $x-y=0$의 연결 & 차 보존 및 영핵 조건의 Lean 검사\\
+합성 & $S(Tv)=0$에서 조건 적용 순서 & 먼저 $S$, 다음 $T$의 조건 사용\\
+경계 연결 & 현재 경계와 목표 사이의 부등식 & 추이성에 필요한 조건 검사\\
+자명 목표 종료 & 가정·반사성으로 닫히는 목표 & 추가 분해 대신 직접 증명 제출\\
+전략 점검 & 과도한 의무·반복·부모 복귀 & 후보·진단 이력과 상위 타입 비교\\\bottomrule
+\end{tabularx}
+\end{table}
+
+순환 제어는 동일 후보·조회 차단, 같은 진단 재발 시 접근 변경 요청, 새 의무와 상위 의무의 정의적 동치 비교로 구성한다. 마지막 비교는 Lean의 \code{isDefEq}를 사용한다. 모든 논리적 동치나 수학적 불가능성을 판정하지 않는다. 요청 횟수와 시간 상한 역시 운영상의 종료 조건이다.
+
+검사 결과의 범위도 분리한다. 인용 검사는 원문 존재를 확인하지만 설명의 의미적 타당성을 보장하지 않는다. 보조 명제 $Q$가 검증되어도 전체 목표 $P$는 미완료이고, $\neg Q$의 검증은 $\neg P$를 뜻하지 않는다. 모델이 작성한 이유는 관찰 가능한 출력이지 내부 추론 전체의 기록이 아니다. 최종 승인은 원래 목표 또는 정확한 부정의 검사와 지정 선언의 공리 의존 확인에 따른다\cite{leanvalidation}. 계측용 미완성 scaffold는 보조 타입을 얻는 용도로만 사용하고 증명의 근거로 인정하지 않는다.
+
+\section{실험 설계와 실제 결과}
+\subsection{조건과 평가 단위}
+두 묶음을 구분한다. M은 이미 검증 가능한 표준 선형대수 증명의 보조 본문을 가린 실험이다. L1은 차 보존, L2는 차가 0인 등식 변환을 제공하고 L3 합성 영핵과 L4 단사성의 본문을 숨겼다. 초기 의존관계는 개발자가 제공했으므로 자율 분해 실험이 아니다. 이 묶음은 잘못된 시작 코드의 복구, 본문을 가린 재사용 조건, 거짓 보조 명제 차단의 세 실행이다.
+
+D는 명제만 주고 초기 의무 목록을 제공하지 않은 여섯 개발 실행이다. free는 직접 증명을 허용하고, managed는 중간 의무를 적어도 하나 관찰하도록 요청한다. 어떤 명제나 prefix를 만들지는 모델이 정한다. 따라서 managed 결과는 자유 실행에서 자발적으로 분해하는 빈도나 성능 우위를 측정하지 않는다. 부등식 수정 재실행은 개발에 사용한 동일 입력이다. 무작위 독립 시험이나 통계적인 비교로 해석하지 않는다.
+
+환경은 Lean 4.28.0과 고정 Mathlib commit \code{8f9d9cff6bd728b17a24e163c9402775d9e6a365}이다. 실행 당시 스냅샷과 요청·응답을 보존했다. M의 API 응답은 9개, D는 34개이며 합계 43개, 75,116토큰이다. 보고된 비용 합계는 \$0.273338이다. 이는 원 응답에 기록된 값이며 현재 가격표로 재계산한 비용이 아니다. 원래 더 넓게 수행했던 초기 평가와 이 개발 실행을 독립 성공 수로 합산하지 않았다.
+
+\begin{table}[htbp]\centering\small
+\caption{명제만 입력한 D 묶음의 실행 결과. 요청 수는 각 실행의 실제 API 요청이다. 동일 명제의 조건 변경과 수정 재실행을 포함한다.}\label{tab:results}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}Xrr@{}}\toprule
+실행 & 확인한 경로와 최종 상태 & 요청 & 의무 수\\\midrule
+선형대수 free & 직접 증명, verified & 1 & 1\\
+선형대수 managed & 실제 하위 목표 생성·조립, verified & 6 & 3\\
+새 lemma 제안 & 생성·검증·두 사상에 재사용, verified & 4 & 2\\
+통제 보조 오류 & 반증·교체·부모 복구, verified & 6 & 3\\
+부등식 초기 지시 & 반복 분해, 상한에서 미해결 & 14 & 10\\
+부등식 수정 재실행 & 실제 목표 해결·조립, verified & 3 & 2\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{미증명 lemma의 비문법적 실패와 수정}
+M의 본문 은닉 조건에서는 L4가 $S(Tx)=S(Ty)$에서 차의 상을 계산하도록 작성되었다. 첫 코드는 재작성 대상과 가정의 표현이 맞지 않아 실패했다. 실제 가정은
+\[
+h:(\mathrm{fun}\ x\Rightarrow S(Tx))\,x=(\mathrm{fun}\ x\Rightarrow S(Tx))\,y
+\]
+였고 남은 목표는 $S(Tx)-S(Ty)=0$이었다. Lean은 \code{rewrite}가 해당 패턴을 찾지 못했다고 보고했다. 모델은 진단을 인용하고 \code{change S (T x) = S (T y) at h}를 추가했다. 이후 검증된 L3를 사용한 L4와 전체 정리가 통과했다. 이는 syntax error가 아니라, 타당한 수학적 접근을 Lean 표현에 맞게 연결하지 못한 후보의 수정이다. 전체 코드와 최초 실패·수정 결과는 부록~\ref{app:traces}에 제시한다.
+
+\subsection{명제 입력에서 새 lemma의 생성과 재사용}
+목표는 선형사상 $T:V\to W$, $S:W\to U$에 대해
+\begin{equation}
+\left[\forall v,\ Tv=0\Rightarrow v=0\right]\land
+\left[\forall w,\ Sw=0\Rightarrow w=0\right]
+\Rightarrow \mathrm{Injective}(S\circ T)
+\label{eq:target}
+\end{equation}
+이다. 실제 Lean 입력은 두 가정을 순차 함의로 둔다. 새 lemma 제안 조건에서 모델은 ``선형사상의 영핵 조건이면 단사적이다''라는 일반 보조 명제를 만들었다. 그 증명에서는 $Tx=Ty$로부터 $T(x-y)=0$, 다음 $x-y=0$, 마지막 $x=y$를 연결했다. 호스트가 이를 \code{Solved\_N1}으로 검증한 뒤 부모 본문은 이 lemma를 $T$와 $S$에 각각 호출했다. 두 함수의 단사성을 순서대로 사용해 식~\ref{eq:target}을 완성했다. 이 보조 명제는 입력에 미리 제공한 목록에 없었다.
+
+다른 managed 실행에서는 모델이 두 영핵 조건을 적용하는 prefix를 선택했다. Lean이 남긴 $S(T(x-y))=0$을 N1로 등록하고, 차 보존을 적용한 다음 실제 남은 등식 의무를 N2로 등록했다. N2가 검증되자 같은 문맥에서 N1을 재조립하고, N1로 Root를 조립했다. 즉, 전체 코드 생성과 별개로 실제 하위 목표의 증명 결과를 위로 전달하는 경로를 확인했다.
+
+\subsection{잘못된 의무 교체와 반복 분해의 분석}
+통제 보조 오류 실행에서는 정상적인 모델 제안을 기록한 후 실험자가 $T0=0\Rightarrow\mathrm{Injective}(T)$라는 잘못된 의무로 바꾸었다. 이 오류는 모델이 자발적으로 생성한 것이 아니다. 모델은 영선형사상을 반례로 사용해 그 명제의 정확한 부정을 검증했다. 제어기는 원래 목표를 반증으로 종료하지 않고 부모로 돌아갔다. 모델은 원래 입력에 있는 모든 $v$에 대한 영핵 조건을 사용한 새 lemma를 등록·증명하고, 부모에서 두 번 재사용해 최종 검증을 통과했다. 원래 명제에 새 가정을 추가하지 않고 보조 계획만 교체했다.
+
+부등식 초기 실행은 실패했다. 하위 목표에도 계속 split을 요구한 지시 때문에 모델이 $c\leq c$와 $c=c$를 반복적으로 분해했고, 14회 요청 상한에서 끝났다. 이를 명제의 거짓으로 해석하지 않았다. 이후 분해 지시를 최초 목표에만 적용하고, 자명한 목표 종료 기준과 상위 의무의 정의적 동치 검사를 추가했다. 동일 입력의 수정 재실행은 3회 요청으로 종료했다. 지시와 제어기를 함께 바꿨으므로 어느 변경의 독립 효과를 입증하지는 않는다. 수정 재실행에서 순환 차단 자체가 작동한 사례는 아니며, 해당 검사는 별도 실제 Lean fixture로 확인했다.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ b/.style={draw=ink,rounded corners=2pt,align=center,text width=3.3cm,minimum height=12mm,inner sep=4pt},
+ good/.style={b,draw=teal,fill=lightteal},bad/.style={b,draw=orange,fill=lightorange},arr/.style={->,thick}]
+\node[b] (p) at (0,0) {원래 입력 $P$\\영핵 조건 두 개};
+\node[bad] (q0) at (4.8,0) {통제 주입 $Q_0$\\$T0=0$만으로 단사성};
+\node[bad] (nq) at (9.6,0) {영사상으로 $\neg Q_0$ 검증\\부모 계획에 결과 전달};
+\node[good] (q1) at (9.6,-2) {대체 $Q_1$\\영핵 조건에서 단사성};
+\node[good] (reuse) at (4.8,-2) {검증된 $Q_1$을\\$T$, $S$에 각각 재사용};
+\node[good] (end) at (0,-2) {원래 $P$ 전체 검증\\입력 가정 유지};
+\draw[arr] (p)--(q0);\draw[arr] (q0)--(nq);\draw[arr] (nq)--node[right,font=\scriptsize]{부모로 복귀}(q1);\draw[arr] (q1)--(reuse);\draw[arr] (reuse)--(end);
+\end{tikzpicture}
+\caption{통제된 오류의 실제 복구 경로. 반증한 것은 보조 명제 $Q_0$이며 원래 목표 $P$가 아니다. 대체 의무는 원래 입력에 이미 있는 영핵 조건을 사용한다.}\label{fig:repair}
+\end{figure}
+
+\section{논의와 한계}
+본 결과는 제한된 문제에서 모델의 증명 생성·비평·재사용 동작을 보여준다. 다만 최종 Lean 통과는 해당 명제의 형식 증거이며, 모든 중간 이유 설명의 타당성이나 모델의 일반적인 수학 지식을 보증하지 않는다. ``LLM이 알고 있으므로 항상 해결한다''고 가정하지 않았고, 실제 수행한 작업과 확인하지 못한 능력을 구분했다.
+
+문제 수가 작고 동일한 선형대수 명제가 여러 조건에 등장한다. managed 지시는 중간 의무를 관찰하도록 유도하며, 오류 주입과 개발 후 재검사는 별도 조건이다. 새로운 미지 문제에서의 분해 품질, 보조 의무의 필요성, 검색 효과와 비용 우위는 미평가다. 이번 대표 실행에서는 검색 도구를 구현했지만 사용하지 않고 알려진 정리 이름을 사용했다. 기존 정리를 다시 증명한 결과를 새로운 수학 정리의 발견으로 해석하지 않는다.
+
+구현상으로는 Prop 목표, 고정 imports와 해결된 메타변수 범위의 캡처만 지원한다. local let, 의존 witness 등의 일반 처리는 없다. 세션을 지속하는 방식이 아니라 prefix를 재실행한다. 현재 관리 구조는 부모·child 트리와 검증된 전역 lemma 재사용이며, 임의의 공유 DAG 전체에서 변경 영향을 자동 전파하는 범용 계획기는 아니다. 반복 검사는 동일 문자열과 정의적 동치의 일부만 다룬다. 완전한 의미적 무진전 판단이나 종료 보장은 하지 않는다. 악의적 코드의 완전한 격리·외부 커널 재검증도 수행하지 않았다.
+
+그럼에도 성공만 나열하지 않고, 재작성 실패·과도한 의무·출처 검사 결함·반복 분해를 별도 원인으로 기록했다는 점은 구현 평가에 의미가 있다. 다음 단계는 개발과 분리한 문제집에서 기본 수행 능력과 의무 생성·수정 능력을 나누어 측정하는 것이다. 동일 실패 상태와 예산에서 실제 오류만 제공하는 조건과 분야별 기준을 추가하는 조건을 비교하되, 현재 결과에 소급해 우위를 부여해서는 안 된다.
+
+\section{결론}
+본 프로젝트는 명제 입력부터 보조 의무의 생성·검증·재사용 및 잘못된 계획의 교체까지 연결하는 Lean 에이전트를 구현했다. 본문을 가린 lemma의 실제 비문법적 오류를 수정한 기록과, 명제만 입력해 의무를 만든 뒤 전체 증명에 연결한 기록을 확보했다. 실패 사례에서는 반복 분해의 원인을 찾아 지시와 제어 기준을 보완했다. 결과는 수학 전반을 해결하는 보편 증명기의 완성이 아니라, 무엇을 제안하고 무엇을 검사했으며 어디에서 멈췄는지를 설명할 수 있는 프로젝트 시스템의 구현 평가다.
+
+\FloatBarrier
+\begin{thebibliography}{9}
+\bibitem{yang2023} Kaiyu Yang, Aidan M. Swope, Alex Gu, Rahul Chalamala, Peiyang Song, Shixing Yu, Saad Godil, Ryan Prenger, and Anima Anandkumar. 2023. \emph{LeanDojo: Theorem Proving with Retrieval-Augmented Language Models}. NeurIPS Datasets and Benchmarks. \url{https://arxiv.org/abs/2306.15626}.
+\bibitem{song2024} Peiyang Song, Kaiyu Yang, and Anima Anandkumar. 2024. \emph{Lean Copilot: Large Language Models as Copilots for Theorem Proving in Lean}. arXiv:2404.12534. \url{https://arxiv.org/abs/2404.12534}.
+\bibitem{mil} Lean community. \emph{Mathematics in Lean: Linear Algebra}. \url{https://leanprover-community.github.io/mathematics_in_lean/C10_Linear_Algebra.html}. Accessed 2026-12-30. Conceptual reference; runtime uses the pinned version stated in the text.
+\bibitem{leanvalidation} Lean Language Reference. \emph{Validating a Lean Proof; Axioms}. \url{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}; \url{https://lean-lang.org/doc/reference/latest/Axioms/}. Accessed 2026-12-30.
+\end{thebibliography}
+
+\clearpage\appendix
+\input{appendix}
+\end{document}

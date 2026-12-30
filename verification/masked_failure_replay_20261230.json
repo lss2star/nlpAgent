@@ -1,0 +1,18 @@
+[
+  {
+    "file": "L4_attempt_4.lean",
+    "expected": "candidate_failed",
+    "status": "candidate_failed",
+    "passed": true,
+    "exit_code": 1,
+    "text": "/Users/sangsoomac/.codex/.chatgpt-projects/g-p-6aa38015fd7c8191815a1628a2bcc760/outputs/final_paper_20261230/repository/verification/compiled/masked/L4_attempt_4.lean:24:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (fun x => S (T x)) x\nin the target expression\n  S (T x) - S (T y) = 0\n\nV W U : Type\ninst✝⁵ : AddCommGroup V\ninst✝⁴ : Module ℝ V\ninst✝³ : AddCommGroup W\ninst✝² : Module ℝ W\ninst✝¹ : AddCommGroup U\ninst✝ : Module ℝ U\nT : V →ₗ[ℝ] W\nS : W →ₗ[ℝ] U\nhT : ∀ (v : V), T v = 0 → v = 0\nhS : ∀ (w : W), S w = 0 → w = 0\nx y : V\nh : (fun x => S (T x)) x = (fun x => S (T x)) y\n⊢ S (T x) - S (T y) = 0\n'current_goal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "file": "L4_attempt_5.lean",
+    "expected": "verified",
+    "status": "verified",
+    "passed": true,
+    "exit_code": 0,
+    "text": "'current_goal' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+]
